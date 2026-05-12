@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contato | FutHistory</title>
+  <link rel="stylesheet" href="css/form.css">
+</head>
+<body>
+
+<nav>
+  <h1>FutHistory</h1>
+  <a href="index.html" class="btn-voltar">← Voltar ao início</a>
+</nav>
+
+<div class="hero-form">
+  <h3>FALE CONOSCO</h3>
+  <h2>Envie sua <span>mensagem</span></h2>
+  <div class="linha"></div>
+</div>
+
+<div class="form-container">
+  <form id="formulario" novalidate>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nome">NOME</label>
+        <input type="text" id="nome" placeholder="Seu nome" required>
+      </div>
+      <div class="form-group">
+        <label for="email">E-MAIL</label>
+        <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="selecao">SELEÇÃO FAVORITA</label>
+      <select id="selecao" required>
+        <option value="" disabled selected>Escolha uma seleção...</option>
+        <option value="brasil">🇧🇷 Brasil</option>
+        <option value="alemanha">🇩🇪 Alemanha</option>
+        <option value="italia">🇮🇹 Itália</option>
+        <option value="franca">🇫🇷 França</option>
+        <option value="argentina">🇦🇷 Argentina</option>
+        <option value="outra">Outra</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="mensagem">MENSAGEM</label>
+      <textarea id="mensagem" placeholder="Sua mensagem..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="checkbox-option">
+        <input type="checkbox" id="aceite" required>
+        Concordo que minhas informações sejam usadas para fins acadêmicos.
+      </label>
+    </div>
+
+    <div class="botoes">
+      <button type="submit" class="btn-enviar">✔ Enviar</button>
+      <button type="button" class="btn-limpar" onclick="limparFormulario()">✕ Limpar</button>
+    </div>
+
+  </form>
+
+  <div class="sucesso" id="sucesso">
+    <h3>✔ Mensagem enviada!</h3>
+    <p>Obrigado pelo contato!</p>
+  </div>
+</div>
+
+<footer>
+  <h2>FutHistory</h2>
+  <p>Desenvolvido por Rafaella Maria, 102.</p>
+  <div class="footer-linha"></div>
+</footer>
+
+/*tentatuva de javascript(consegui depois de 3 horas, amém!)/
+<script>
+  document.getElementById('formulario').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nome    = document.getElementById('nome').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const selecao = document.getElementById('selecao').value;
+    const aceite  = document.getElementById('aceite').checked;
+
+    /*Avisos*/
+
+    if (!nome)                          { alert('Preencha seu nome.');            return; }
+    if (!email || !email.includes('@')) { alert('Insira um e-mail válido.');      return; }
+    if (!selecao)                       { alert('Escolha uma seleção.');           return; }
+    if (!aceite)                        { alert('Aceite os termos para enviar.');  return; }
+
+    this.style.display = 'none';
+    document.getElementById('sucesso').style.display = 'block';
+  });
+/*botão de limpar*/ 
+  function limparFormulario() {
+    document.getElementById('formulario').reset();
+    document.getElementById('formulario').style.display = 'block';
+    document.getElementById('sucesso').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
